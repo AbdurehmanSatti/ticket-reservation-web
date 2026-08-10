@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Reservation System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen text-white p-6">
+    <div class="max-w-5xl mx-auto">
+        <h1 class="text-3xl font-bold mb-1 text-center">Ticket Reservation System</h1>
+        <p class="text-slate-400 mb-8 text-center">Book, cancel, and search seats — built on a circular linked list,
+            queue, stack, and binary tree</p>
+
+        <!-- Booking form -->
+        <div class="panel-card panel-book rounded-xl p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Book a Seat</h2>
+            <div class="flex flex-wrap gap-3">
+                <input id="bookSeatNumber" type="number" placeholder="Seat number"
+                    class="px-4 py-2 rounded-lg text-black w-40">
+                <input id="bookCustomerName" type="text" placeholder="Customer name"
+                    class="px-4 py-2 rounded-lg text-black w-56">
+                <button id="bookBtn" class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-lg font-medium">
+                    Book
+                </button>
+            </div>
+            <p id="bookMsg" class="mt-3 text-sm text-slate-300"></p>
+        </div>
+
+        <!-- Cancel + Reallocate -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+            <div class="panel-card panel-cancel rounded-xl p-6">
+                <h2 class="text-xl font-semibold mb-4">Cancel a Seat</h2>
+                <div class="flex gap-3">
+                    <input id="cancelSeatNumber" type="number" placeholder="Seat number"
+                        class="px-4 py-2 rounded-lg text-black w-32">
+                    <button id="cancelBtn" class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg font-medium">
+                        Cancel
+                    </button>
+                </div>
+                <p id="cancelMsg" class="mt-3 text-sm text-slate-300"></p>
+            </div>
+
+            <div class="panel-card panel-reallocate rounded-xl p-6">
+                <h2 class="text-xl font-semibold mb-4">Reallocate</h2>
+                <p class="text-slate-400 text-sm mb-3">Assigns the most recently cancelled seat to the next person in
+                    the waiting list.</p>
+                <button id="reallocateBtn" class="bg-green-600 hover:bg-green-700 px-5 py-2 rounded-lg font-medium">
+                    Reallocate Next
+                </button>
+                <p id="reallocateMsg" class="mt-3 text-sm text-slate-300"></p>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="panel-card panel-search rounded-xl p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Search Ticket by Seat Number</h2>
+            <div class="flex gap-3">
+                <input id="searchSeatNumber" type="number" placeholder="Seat number"
+                    class="px-4 py-2 rounded-lg text-black w-40">
+                <button id="searchBtn" class="bg-slate-600 hover:bg-slate-500 px-5 py-2 rounded-lg font-medium">
+                    Search
+                </button>
+            </div>
+            <p id="searchMsg" class="mt-3 text-sm text-slate-300"></p>
+        </div>
+
+        <!-- Live data panels -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="panel-card rounded-xl p-6">
+                <h3 class="font-semibold mb-3">Allocated Seats</h3>
+                <ul id="seatsList" class="text-sm text-slate-300 space-y-1"></ul>
+            </div>
+            <div class="panel-card rounded-xl p-6">
+                <h3 class="font-semibold mb-3">Waiting List</h3>
+                <ul id="waitingList" class="text-sm text-slate-300 space-y-1"></ul>
+            </div>
+            <div class="panel-card rounded-xl p-6">
+                <h3 class="font-semibold mb-3">Cancelled Seats (Stack)</h3>
+                <ul id="cancellationsList" class="text-sm text-slate-300 space-y-1"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
